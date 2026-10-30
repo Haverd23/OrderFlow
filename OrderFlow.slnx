@@ -1,9 +1,15 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/Produtos/">
+    <Project Path="src/Produtos/Produtos.Domain/Produtos.Domain.csproj" Id="aa0e56dd-83fc-40a0-9e3b-50c7f88f3a00" />
+  </Folder>
   <Folder Name="/src/Users/">
     <Project Path="src/Users/Users.Domain/Users.Domain.csproj" />
   </Folder>
   <Folder Name="/tests/" />
+  <Folder Name="/tests/ProdutoTests/">
+    <Project Path="tests/ProdutoTests/Produto.Domain.Tests/Produto.Domain.Tests.csproj" Id="f0fba449-3bad-41e8-bf3b-990c45427077" />
+  </Folder>
   <Folder Name="/tests/UserTests/">
     <Project Path="tests/UserTests/User.Domain.Tests/User.Domain.Tests.csproj" />
   </Folder>
