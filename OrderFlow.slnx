@@ -3,6 +3,9 @@
   <Folder Name="/src/Estoque/">
     <Project Path="src/Estoque/Estoque.Domain/Estoque.Domain.csproj" Id="7dfabf1e-e9f8-4c31-a591-8d0fb1de8510" />
   </Folder>
+  <Folder Name="/src/Pedidos/">
+    <Project Path="src/Pedidos/Pedidos.Domain/Pedidos.Domain.csproj" Id="abaa6bf8-7bcb-451b-889a-cf9fea2747cc" />
+  </Folder>
   <Folder Name="/src/Produtos/">
     <Project Path="src/Produtos/Produtos.Domain/Produtos.Domain.csproj" Id="aa0e56dd-83fc-40a0-9e3b-50c7f88f3a00" />
   </Folder>
@@ -12,6 +15,9 @@
   <Folder Name="/tests/" />
   <Folder Name="/tests/EstoqueTests/">
     <Project Path="tests/EstoqueTests/Estoque.Domain.Tests/Estoque.Domain.Tests.csproj" Id="a30939e2-e74e-4359-864d-afd898e21bad" />
+  </Folder>
+  <Folder Name="/tests/PedidoTests/">
+    <Project Path="tests/PedidoTests/Pedido.Domain.Tests/Pedido.Domain.Tests.csproj" Id="722ea439-1321-4744-a386-b82c05778dca" />
   </Folder>
   <Folder Name="/tests/ProdutoTests/">
     <Project Path="tests/ProdutoTests/Produto.Domain.Tests/Produto.Domain.Tests.csproj" Id="f0fba449-3bad-41e8-bf3b-990c45427077" />
