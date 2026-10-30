@@ -1,0 +1,32 @@
+﻿
+namespace Estoque.Domain.Models
+{
+    public class Estoque
+    {
+        public Guid ProdutoId { get; private set; }
+        public int Quantidade { get; private set; }
+        public Estoque(Guid produtoId, int quantidade)
+        {
+            ProdutoId = produtoId;
+            Quantidade = quantidade;
+        }
+
+        public void RegistrarEntrada(int quantidade)
+        {
+            if(quantidade <= 0)
+            {
+                throw new Exception("Quantidade de Estoque inválida");
+            }
+            Quantidade += quantidade;
+        }
+        public void RegistrarSaida(int quantidade)
+        {
+            if(quantidade > Quantidade)
+            {
+                throw new Exception($"Existem apenas {quantidade} unidades desse produto");
+            }
+
+            Quantidade -= quantidade;
+        }
+    }
+}
