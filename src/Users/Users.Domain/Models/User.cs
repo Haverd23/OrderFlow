@@ -1,8 +1,9 @@
-﻿using Users.Domain.ValueObjects;
+﻿using Order.Core.DomainObjects;
+using Users.Domain.ValueObjects;
 
 namespace Users.Domain.Models
 {
-    public class User
+    public class User : Entity
     {
         public string Nome { get; private set; }
         public Email Email { get; private set; }

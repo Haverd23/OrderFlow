@@ -1,15 +1,15 @@
-﻿using Pedidos.Domain.ValueObjects;
+﻿using Order.Core.DomainObjects;
+using Pedidos.Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Pedidos.Domain.Models
 {
-    public class Pedido
+    public class Pedido : Entity
     {
         private readonly List<PedidoItem> _itens = new();
 
-        public Guid Id { get; private set; }
 
         public Guid CompradorId { get; private set; }
 
@@ -26,7 +26,6 @@ namespace Pedidos.Domain.Models
             if (compradorId == Guid.Empty)
                 throw new ArgumentException("Comprador inválido.");
 
-            Id = Guid.NewGuid();
             CompradorId = compradorId;
             DataCriacao = DateTime.UtcNow;
         }

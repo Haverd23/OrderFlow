@@ -1,7 +1,9 @@
 ﻿
+using Order.Core.DomainObjects;
+
 namespace Estoque.Domain.Models
 {
-    public class Estoque
+    public class Estoque : Entity
     {
         public Guid ProdutoId { get; private set; }
         public int Quantidade { get; private set; }

@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Order.Core.DomainObjects;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Produtos.Domain.Models
 {
-    public class Produto
+    public class Produto : Entity
     {
         public string Nome { get; private set; }
         public string Descricao { get; private set; }
