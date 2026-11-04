@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Users.Domain.Enums;
 using Users.Domain.ValueObjects;
 using UserEntity = Users.Domain.Models.User;
 namespace Users.Domain.Tests
@@ -170,6 +171,44 @@ namespace Users.Domain.Tests
             act.Should().Throw<Exception>();
             usuario.Endereco.Should().BeSameAs(enderecoAnterior);
         }
+        [Fact]
+        public void CriarUser_DadosValidos_RoleDeveSerUser()
+        {
+            // Arrange & Act
+            var usuario = CriarUsuario();
+            var roleUser = Role.User;
+            var role = usuario.Role;
+
+            // Assert
+            role.Should().Be(roleUser);
+        }
+        [Fact]
+        public void AlterarRoleParaAdmin_DadosValidos_DeveAlterarRole()
+        {
+            // Arrange
+            var usuario = CriarUsuario();
+            var roleEsperada = Role.Admin;
+
+            // Act
+            usuario.AlterarRoleParaAdmin();
+
+            // Assert
+            usuario.Role.Should().Be(roleEsperada);
+        }
+        [Fact]
+        public void AlterarRoleParaAdmin_UsuarioJaSendoAdmin_DeveLancarException()
+        {
+            // Arrange
+            var usuario = CriarUsuario();
+            usuario.AlterarRoleParaAdmin();
+
+            // Act
+            var act = () => usuario.AlterarRoleParaAdmin();
+
+            // Assert
+            act.Should().Throw<Exception>();
+        }
     }
+   
 }
 

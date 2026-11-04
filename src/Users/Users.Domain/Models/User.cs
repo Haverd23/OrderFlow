@@ -1,4 +1,5 @@
 ﻿using Order.Core.DomainObjects;
+using Users.Domain.Enums;
 using Users.Domain.ValueObjects;
 
 namespace Users.Domain.Models
@@ -9,12 +10,14 @@ namespace Users.Domain.Models
         public Email Email { get; private set; }
         public string Senha { get; private set; }
         public Endereco Endereco { get; private set; }
+        public Role Role { get; private set; }
         public User(string nome, Email email, string senha, Endereco endereco)
         {
             Nome = nome;
             Email = email;
             Senha = senha;
             Endereco = endereco;
+            Role = Role.User;
         }
 
         public void AlterarEmail(Email novoEmail)
@@ -23,6 +26,15 @@ namespace Users.Domain.Models
             {
                 Email = novoEmail;
             }
+        }
+        public void AlterarRoleParaAdmin()
+        {
+            if(Role == Role.Admin)
+            {
+                throw new Exception("Usuário já possui role de Admin");
+            }
+            Role = Role.Admin;
+
         }
         public void AlterarSenha(string senha)
         {
