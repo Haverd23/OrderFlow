@@ -10,6 +10,7 @@
     <Project Path="src/Pedidos/Pedidos.Domain/Pedidos.Domain.csproj" Id="abaa6bf8-7bcb-451b-889a-cf9fea2747cc" />
   </Folder>
   <Folder Name="/src/Produtos/">
+    <Project Path="src/Produtos/Produtos.Data/Produtos.Data.csproj" Id="6572779a-c167-4e54-8682-abb00477cfbd" />
     <Project Path="src/Produtos/Produtos.Domain/Produtos.Domain.csproj" Id="aa0e56dd-83fc-40a0-9e3b-50c7f88f3a00" />
   </Folder>
   <Folder Name="/src/Users/">
