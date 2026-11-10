@@ -8,6 +8,7 @@
     <Project Path="src/Estoque/Estoque.Domain/Estoque.Domain.csproj" Id="7dfabf1e-e9f8-4c31-a591-8d0fb1de8510" />
   </Folder>
   <Folder Name="/src/Pedidos/">
+    <Project Path="src/Pedidos/Pedidos.Data/Pedidos.Data.csproj" Id="3d6be1e1-fe02-4e40-9ca6-dc309798f46c" />
     <Project Path="src/Pedidos/Pedidos.Domain/Pedidos.Domain.csproj" Id="abaa6bf8-7bcb-451b-889a-cf9fea2747cc" />
   </Folder>
   <Folder Name="/src/Produtos/">
