@@ -4,6 +4,7 @@
     <Project Path="src/Core/Order.Core/Order.Core.csproj" Id="917bafc7-8b59-4574-b1bd-dd67c9dd047e" />
   </Folder>
   <Folder Name="/src/Estoque/">
+    <Project Path="src/Estoque/Estoque.Data/Estoque.Data.csproj" Id="48112160-63ff-4bc3-a411-f05c43b90509" />
     <Project Path="src/Estoque/Estoque.Domain/Estoque.Domain.csproj" Id="7dfabf1e-e9f8-4c31-a591-8d0fb1de8510" />
   </Folder>
   <Folder Name="/src/Pedidos/">
