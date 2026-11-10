@@ -16,6 +16,7 @@
     <Project Path="src/Produtos/Produtos.Domain/Produtos.Domain.csproj" Id="aa0e56dd-83fc-40a0-9e3b-50c7f88f3a00" />
   </Folder>
   <Folder Name="/src/Users/">
+    <Project Path="src/Users/Users.Data/Users.Data.csproj" />
     <Project Path="src/Users/Users.Domain/Users.Domain.csproj" />
   </Folder>
   <Folder Name="/tests/" />
