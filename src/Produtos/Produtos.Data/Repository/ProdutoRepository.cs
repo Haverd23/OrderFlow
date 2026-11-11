@@ -1,10 +1,6 @@
 ﻿using Order.Core.Data;
 using Produtos.Domain.Models;
 using Produtos.Domain.Repository;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Produtos.Data.Repository
 {
     public class ProdutoRepository : IProdutoRepository
