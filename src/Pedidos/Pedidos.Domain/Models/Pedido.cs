@@ -24,7 +24,7 @@ namespace Pedidos.Domain.Models
         public Pedido(Guid compradorId)
         {
             if (compradorId == Guid.Empty)
-                throw new ArgumentException("Comprador inválido.");
+                throw new DomainException("Comprador inválido.");
 
             CompradorId = compradorId;
             DataCriacao = DateTime.UtcNow;
@@ -33,20 +33,20 @@ namespace Pedidos.Domain.Models
         public void AdicionarProduto(Guid produtoId, int quantidade, decimal valorUnitario)
         {
             if (produtoId == Guid.Empty)
-                throw new ArgumentException("Produto inválido.");
+                throw new DomainException("Produto inválido.");
 
             if (quantidade <= 0)
-                throw new ArgumentException("Quantidade deve ser maior que zero.");
+                throw new DomainException("Quantidade deve ser maior que zero.");
 
             if (valorUnitario < 0)
-                throw new ArgumentException("Valor unitário inválido.");
+                throw new DomainException("Valor unitário inválido.");
 
             var itemExistente = _itens.FirstOrDefault(x => x.ProdutoId == produtoId);
 
             if (itemExistente != null)
             {
                 if (itemExistente.ValorUnitario != valorUnitario)
-                    throw new InvalidOperationException(
+                    throw new DomainException(
                         "O produto já foi adicionado ao pedido com outro valor unitário.");
                 itemExistente.AtualizarQuantidade(itemExistente.Quantidade + quantidade);
             }
@@ -63,7 +63,7 @@ namespace Pedidos.Domain.Models
             var item = _itens.FirstOrDefault(x => x.ProdutoId == produtoId);
 
             if (item == null)
-                throw new InvalidOperationException("Produto não encontrado no pedido.");
+                throw new DomainException("Produto não encontrado no pedido.");
 
             _itens.Remove(item);
 

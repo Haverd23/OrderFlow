@@ -41,34 +41,34 @@ namespace Produtos.Domain.Models
         {
             if (string.IsNullOrWhiteSpace(nome))
             {
-                throw new Exception("Nome Inválido");
+                throw new DomainException("Nome Inválido");
 
             }
             if(nome.Length < 4)
             {
-                throw new Exception("Nome deve ter ao menos 4 caractéres");
+                throw new DomainException("Nome deve ter ao menos 4 caractéres");
             }
         }
         private void ValidarDescricao(string descricao)
         {
             if (string.IsNullOrWhiteSpace(descricao))
             {
-                throw new Exception("Descrição inválida");
+                throw new DomainException("Descrição inválida");
             }
             if (descricao.Length < 10)
             {
-                throw new Exception("Descrição deve ter ao menos 10 caractéres");
+                throw new DomainException("Descrição deve ter ao menos 10 caractéres");
             }
             if (descricao.Length > 500)
             {
-                throw new Exception("Descrição contém no máximo 500 caractéres");
+                throw new DomainException("Descrição contém no máximo 500 caractéres");
             }
         }
         private void ValidarValor(double valor)
         {
             if (valor <= 0)
             {
-                throw new Exception("Valor deve ser maior que 0");
+                throw new DomainException("Valor deve ser maior que 0");
             }
         }
         private void EhValido(string nome, string descricao, double valor, int quantidade)
@@ -78,7 +78,7 @@ namespace Produtos.Domain.Models
             ValidarValor(valor);
             if(quantidade <= 0)
             {
-                throw new Exception("Quantidade deve ser maior que 0");
+                throw new DomainException("Quantidade deve ser maior que 0");
             }
         }
     }

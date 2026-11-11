@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Order.Core.DomainObjects;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -11,7 +12,7 @@ namespace Users.Domain.ValueObjects
         public Email(string mail)
         {
             if (!EhValido(mail))
-                throw new Exception("Email Inválido");
+                throw new DomainException("Email Inválido");
             Mail = mail;
         }
 

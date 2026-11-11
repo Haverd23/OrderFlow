@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Order.Core.DomainObjects;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -20,13 +21,13 @@ namespace Pedidos.Domain.ValueObjects
         public PedidoItem(Guid produtoId, int quantidade, decimal valorUnitario)
         {
             if (produtoId == Guid.Empty)
-                throw new ArgumentException("Produto inválido.");
+                throw new DomainException("Produto inválido.");
 
             if (quantidade <= 0)
-                throw new ArgumentException("Quantidade inválida.");
+                throw new DomainException("Quantidade inválida.");
 
             if (valorUnitario < 0)
-                throw new ArgumentException("Valor unitário inválido.");
+                throw new DomainException("Valor unitário inválido.");
 
             ProdutoId = produtoId;
             Quantidade = quantidade;
@@ -36,7 +37,7 @@ namespace Pedidos.Domain.ValueObjects
         public void AtualizarQuantidade(int quantidade)
         {
             if (quantidade <= 0)
-                throw new ArgumentException("Quantidade inválida.");
+                throw new DomainException("Quantidade inválida.");
 
             Quantidade = quantidade;
         }

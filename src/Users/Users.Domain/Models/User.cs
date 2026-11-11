@@ -31,7 +31,7 @@ namespace Users.Domain.Models
         {
             if(Role == Role.Admin)
             {
-                throw new Exception("Usuário já possui role de Admin");
+                throw new DomainException("Usuário já possui role de Admin");
             }
             Role = Role.Admin;
 
@@ -58,23 +58,23 @@ namespace Users.Domain.Models
         {
             if (string.IsNullOrWhiteSpace(senha))
             {
-                throw new Exception("Senha não pode ser vazia");
+                throw new DomainException("Senha não pode ser vazia");
             }
             if(senha.Length < 8)
             {
-                throw new Exception("Senha deve conter ao menos 8 caracteres");
+                throw new DomainException("Senha deve conter ao menos 8 caracteres");
             }
             if (!senha.Any(char.IsDigit))
             {
-                throw new Exception("Senha deva conter ao menos um valor numérico");
+                throw new DomainException("Senha deva conter ao menos um valor numérico");
             }
             if (!senha.Any(char.IsUpper))
             {
-                throw new Exception("Senha deve conter ao menos um caracter maiúsculo");
+                throw new DomainException("Senha deve conter ao menos um caracter maiúsculo");
             }
             if (!senha.Any(char.IsLower))
             {
-                throw new Exception("Senha deve conter ao menos um caracter minúsculo");
+                throw new DomainException("Senha deve conter ao menos um caracter minúsculo");
             }
         }
 

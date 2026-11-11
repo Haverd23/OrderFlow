@@ -17,7 +17,7 @@ namespace Estoque.Domain.Models
         {
             if(quantidade <= 0)
             {
-                throw new Exception("Quantidade de Estoque inválida");
+                throw new DomainException("Quantidade de Estoque inválida");
             }
             Quantidade += quantidade;
         }
@@ -25,7 +25,7 @@ namespace Estoque.Domain.Models
         {
             if(quantidade > Quantidade)
             {
-                throw new Exception($"Existem apenas {quantidade} unidades desse produto");
+                throw new DomainException($"Existem apenas {quantidade} unidades desse produto");
             }
 
             Quantidade -= quantidade;

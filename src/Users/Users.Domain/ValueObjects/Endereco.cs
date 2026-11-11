@@ -1,4 +1,6 @@
-﻿namespace Users.Domain.ValueObjects
+﻿using Order.Core.DomainObjects;
+
+namespace Users.Domain.ValueObjects
 {
     public class Endereco
     {
@@ -25,12 +27,12 @@
         private void ValidarCep(string cep)
         {
             if (string.IsNullOrWhiteSpace(cep))
-                throw new Exception("CEP não pode ser vazio.");
+                throw new DomainException("CEP não pode ser vazio.");
             cep = cep.Replace("-", "");
 
             if (cep.Length != 8 || !cep.All(char.IsDigit))
             {
-                throw new Exception("CEP inválido. Digite um CEP válido.");
+                throw new DomainException("CEP inválido. Digite um CEP válido.");
             }
 
 
@@ -39,19 +41,19 @@
         {
             
             if (string.IsNullOrWhiteSpace(numero))
-                throw new Exception("Numero não pode ser vazio.");
+                throw new DomainException("Numero não pode ser vazio.");
 
             if (string.IsNullOrWhiteSpace(logradouro))
-                throw new Exception("Logradouro não pode ser vazio.");
+                throw new DomainException("Logradouro não pode ser vazio.");
 
             if (string.IsNullOrWhiteSpace(bairro))
-                throw new Exception("Bairro não pode ser vazio.");
+                throw new DomainException("Bairro não pode ser vazio.");
 
             if (string.IsNullOrWhiteSpace(cidade))
-                throw new Exception("Cidade não pode ser vazia.");
+                throw new DomainException("Cidade não pode ser vazia.");
 
             if (string.IsNullOrWhiteSpace(estado))
-                throw new Exception("Estado não pode ser vazio.");
+                throw new DomainException("Estado não pode ser vazio.");
         }
     }
 }
