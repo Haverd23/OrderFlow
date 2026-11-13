@@ -1,4 +1,5 @@
-﻿using Moq;
+﻿using FluentAssertions;
+using Moq;
 using Order.Core.Data;
 using Order.Core.DomainObjects;
 using Produtos.Application.Commands.CriarProduto;
@@ -32,12 +33,12 @@ namespace Produto.Application.Tests.Unitario
         public async Task HandleAsync_DeveCriarProdutoComSucesso()
         {
             // Arrange
-                var command = new CriarProdutoCommand(
-                    "Teclado",
-                    "Teclado mecânico",
-                    250,
-                    10
-                    );
+            var command = new CriarProdutoCommand(
+                "Teclado",
+                "Teclado mecânico",
+                250,
+                10
+                );
 
             _repositoryMock
                 .Setup(r => r.CriarProduto(It.IsAny<ProdutoEntity>()))
@@ -51,8 +52,7 @@ namespace Produto.Application.Tests.Unitario
             var resultado = await _handler.HandleAsync(command);
 
             // Assert
-            Assert.NotEqual(Guid.Empty, resultado);
-
+            resultado.Should().NotBeEmpty();
             _repositoryMock.Verify(
                 r => r.CriarProduto(It.Is<ProdutoEntity>(p =>
                     p.Nome == command.Nome &&
@@ -88,12 +88,12 @@ namespace Produto.Application.Tests.Unitario
                 .ReturnsAsync(false);
 
             // Act
-            var exception = await Assert.ThrowsAsync<DomainException>(
-                () => _handler.HandleAsync(command)
-            );
+            var act = () => _handler.HandleAsync(command);
 
             // Assert
-            Assert.Equal("Erro ao criar Produto", exception.Message);
+            await act.Should()
+                .ThrowAsync<DomainException>()
+                .WithMessage("Erro ao criar Produto");
         }
     }
 }

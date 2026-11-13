@@ -12,6 +12,7 @@
     <Project Path="src/Pedidos/Pedidos.Domain/Pedidos.Domain.csproj" Id="abaa6bf8-7bcb-451b-889a-cf9fea2747cc" />
   </Folder>
   <Folder Name="/src/Produtos/">
+    <Project Path="src/Produtos/Produtos.Api/Produtos.Api.csproj" Id="95b50795-3433-4d24-9cc7-4a0fbf30e677" />
     <Project Path="src/Produtos/Produtos.Application/Produtos.Application.csproj" Id="fbff5b24-de9f-40e3-9667-b7e70e8f8f49" />
     <Project Path="src/Produtos/Produtos.Data/Produtos.Data.csproj" Id="6572779a-c167-4e54-8682-abb00477cfbd" />
     <Project Path="src/Produtos/Produtos.Domain/Produtos.Domain.csproj" Id="aa0e56dd-83fc-40a0-9e3b-50c7f88f3a00" />
@@ -28,6 +29,7 @@
     <Project Path="tests/PedidoTests/Pedido.Domain.Tests/Pedido.Domain.Tests.csproj" Id="722ea439-1321-4744-a386-b82c05778dca" />
   </Folder>
   <Folder Name="/tests/ProdutoTests/">
+    <Project Path="tests/ProdutoTests/Produto.Api.Tests/Produto.Api.Tests.csproj" Id="6a6aa2d6-e753-4e12-9033-846e1eb51561" />
     <Project Path="tests/ProdutoTests/Produto.Application.Tests/Produto.Application.Tests.csproj" Id="c9a0cd17-8f63-4785-ae3b-00b20d202737" />
     <Project Path="tests/ProdutoTests/Produto.Domain.Tests/Produto.Domain.Tests.csproj" Id="f0fba449-3bad-41e8-bf3b-990c45427077" />
   </Folder>
