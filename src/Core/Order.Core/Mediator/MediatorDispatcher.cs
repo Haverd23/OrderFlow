@@ -1,10 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Order.Core.Mediator;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Produtos.Data.Mediator
+
+namespace Order.Core.Mediator
 {
     public class MediatorDispatcher : IMediator
     {

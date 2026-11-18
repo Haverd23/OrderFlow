@@ -1,6 +1,5 @@
 ﻿using Order.Core.Mediator;
 using Produtos.Application.Commands.CriarProduto;
-using Produtos.Data.Mediator;
 using Produtos.Data.Repository;
 using Produtos.Domain.Repository;
 
