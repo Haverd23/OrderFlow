@@ -3,6 +3,7 @@ using Moq;
 using Order.Core.Data;
 using Order.Core.DomainObjects;
 using Produtos.Application.Commands.CriarProduto;
+using Produtos.Application.Services.Interfaces;
 using Produtos.Domain.Repository;
 using ProdutoEntity = Produtos.Domain.Models.Produto;
 
@@ -13,19 +14,21 @@ namespace Produto.Application.Tests.Unitario
     {
         private readonly Mock<IProdutoRepository> _repositoryMock;
         private readonly Mock<IUnityOfWork> _unitOfWorkMock;
+        private readonly Mock<IEstoqueService> _estoqueServiceMock;
         private readonly CriarProdutoCommandHandler _handler;
 
         public CriarProdutoCommandHandlerTests()
         {
             _repositoryMock = new Mock<IProdutoRepository>();
             _unitOfWorkMock = new Mock<IUnityOfWork>();
+            _estoqueServiceMock = new Mock<IEstoqueService>();
 
             _repositoryMock
                 .SetupGet(r => r.UnityOfWork)
                 .Returns(_unitOfWorkMock.Object);
 
             _handler = new CriarProdutoCommandHandler(
-                _repositoryMock.Object
+                _repositoryMock.Object, _estoqueServiceMock.Object
             );
         }
 

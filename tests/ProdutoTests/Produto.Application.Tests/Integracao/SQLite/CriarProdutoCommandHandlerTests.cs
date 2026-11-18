@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Order.Core.DomainObjects;
 using Produtos.Application.Commands.CriarProduto;
+using Produtos.Application.Services;
 using Produtos.Data;
 using Produtos.Data.Repository;
 namespace Produto.Application.Tests.Integracao.SQLite
@@ -12,6 +13,7 @@ namespace Produto.Application.Tests.Integracao.SQLite
         private readonly SqliteConnection _connection;
         private readonly ProdutoDbContext _context;
         private readonly ProdutoRepository _repository;
+        private readonly EstoqueService _estoqueService;
         private readonly CriarProdutoCommandHandler _handler;
 
         public CriarProdutoCommandHandlerTests()
@@ -28,7 +30,7 @@ namespace Produto.Application.Tests.Integracao.SQLite
             _context.Database.EnsureCreated();
             _repository = new ProdutoRepository(_context);
 
-            _handler = new CriarProdutoCommandHandler(_repository);
+            _handler = new CriarProdutoCommandHandler(_repository, _estoqueService);
         }
         [Fact]
         public async Task CriarProduto_DevePersistirProdutoNoBanco()

@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Produtos.Application.Commands.CriarProduto;
+using Produtos.Application.Services;
 using Produtos.Data;
 using Produtos.Data.Repository;
 
@@ -12,6 +13,7 @@ namespace Produto.Application.Tests.Integracao.TestContainers
         private readonly SqlServerFixture _fixture;
         private ProdutoDbContext _context = null!;
         private ProdutoRepository _repository = null!;
+        private EstoqueService _estoqueService = null!;
         private CriarProdutoCommandHandler _handler = null!;
 
         public CriarProdutoCommandHandlerTests(SqlServerFixture fixture)
@@ -31,7 +33,7 @@ namespace Produto.Application.Tests.Integracao.TestContainers
 
             _repository = new ProdutoRepository(_context);
 
-            _handler = new CriarProdutoCommandHandler(_repository);
+            _handler = new CriarProdutoCommandHandler(_repository, _estoqueService);
         }
 
         [Fact]
