@@ -2,7 +2,7 @@
 {
     public class CriarEstoqueRequest
     {
-        public Guid ProdutoId { get; private set; }
-        public int Quantidade { get; private set; }
+        public Guid ProdutoId { get;  set; }
+        public int Quantidade { get;  set; }
     }
 }
