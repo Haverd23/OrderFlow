@@ -6,9 +6,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Estoque.Application\Estoque.Application.csproj" />
-    <ProjectReference Include="..\Estoque.Data\Estoque.Data.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Core\Order.Core\Order.Core.csproj" />
+	  <ProjectReference Include="..\Estoque.Application\Estoque.Application.csproj" />
+	  <ProjectReference Include="..\Estoque.Data\Estoque.Data.csproj" />
+	  <ProjectReference Include="..\Estoque.Domain\Estoque.Domain.csproj" />
+	</ItemGroup>
 
 </Project>
