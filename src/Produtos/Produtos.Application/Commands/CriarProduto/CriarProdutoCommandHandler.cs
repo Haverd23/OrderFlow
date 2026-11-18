@@ -1,5 +1,7 @@
 ﻿using Order.Core.DomainObjects;
 using Order.Core.Mediator;
+using Produtos.Application.Services.Interfaces;
+using Produtos.Application.Services.Requests;
 using Produtos.Domain.Models;
 using Produtos.Domain.Repository;
 namespace Produtos.Application.Commands.CriarProduto
@@ -7,10 +9,12 @@ namespace Produtos.Application.Commands.CriarProduto
     public class CriarProdutoCommandHandler : IRequestHandler<CriarProdutoCommand, Guid>
     {
         private readonly IProdutoRepository _repository;
+        private readonly IEstoqueService _estoqueService;
 
-        public CriarProdutoCommandHandler(IProdutoRepository repository)
+        public CriarProdutoCommandHandler(IProdutoRepository repository, IEstoqueService estoqueService)
         {
             _repository = repository;
+            _estoqueService = estoqueService;
         }
 
         public async Task<Guid> HandleAsync(CriarProdutoCommand request)
@@ -25,6 +29,14 @@ namespace Produtos.Application.Commands.CriarProduto
             {
                 throw new DomainException("Erro ao criar Produto");
             }
+
+            var estoqueRequest = new CriarEstoqueRequest
+            {
+                ProdutoId = produto.Id,
+                Quantidade = produto.Quantidade
+            };
+
+            await _estoqueService.CriarEstoque(estoqueRequest);
             return produto.Id;
             
         }
