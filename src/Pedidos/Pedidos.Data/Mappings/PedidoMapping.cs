@@ -20,13 +20,17 @@ namespace Pedidos.Data.Mappings
             builder.Property(p => p.DataCriacao).
                 IsRequired();
 
-            builder.OwnsMany<PedidoItem>( "_itens", itens =>
+            builder.OwnsMany<PedidoItem>( "Itens", itens =>
             {
+                itens.HasKey("Id");
                 itens.Property(i => i.ProdutoId).IsRequired();
                 itens.Property(i => i.Quantidade).IsRequired();
                 itens.Property(i => i.ValorUnitario).IsRequired();
 
             });
+            builder.Navigation("Itens")
+               .HasField("_itens")
+               .UsePropertyAccessMode(PropertyAccessMode.Field);
         }
     }
 }
