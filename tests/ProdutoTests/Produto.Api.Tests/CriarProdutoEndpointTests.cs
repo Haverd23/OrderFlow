@@ -1,8 +1,10 @@
 ﻿using FluentAssertions;
-using Microsoft.Extensions.DependencyInjection;
-using Produtos.Api.Request;
-using Produtos.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Moq;
+using Produtos.Api.Request;
+using Produtos.Application.Services.Requests;
+using Produtos.Data;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
@@ -73,6 +75,11 @@ namespace Produto.Api.Tests
             produto!.Descricao.Should().Be(request.Descricao);
             produto.Valor.Should().Be(request.Valor);
             produto.Quantidade.Should().Be(request.Quantidade);
+
+            _factory.EstoqueServiceMock.Verify(
+           x => x.CriarEstoque(It.Is<CriarEstoqueRequest>(e =>
+               e.Quantidade == request.Quantidade)),
+           Times.Once);
         }
     }
 }

@@ -1,9 +1,12 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
-using Produtos.Data;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Moq;
+using Produtos.Application.Services.Interfaces;
+using Produtos.Application.Services.Requests;
+using Produtos.Data;
 
 
 namespace Produto.Api.Tests
@@ -11,6 +14,8 @@ namespace Produto.Api.Tests
     public class ProdutosApiFactory : WebApplicationFactory<Program>
     {
         private readonly string _connectionString;
+
+        public Mock<IEstoqueService> EstoqueServiceMock { get; } = new();
 
         public ProdutosApiFactory(string connectionString)
         {
@@ -36,6 +41,15 @@ namespace Produto.Api.Tests
 
                 services.AddDbContext<ProdutoDbContext>(options =>
                     options.UseSqlServer(_connectionString));
+
+                services.RemoveAll<IEstoqueService>();
+
+                EstoqueServiceMock
+                    .Setup(x => x.CriarEstoque(It.IsAny<CriarEstoqueRequest>()))
+                    .Returns(Task.CompletedTask);
+
+                services.AddScoped<IEstoqueService>(
+                    _ => EstoqueServiceMock.Object);
             });
         }
     }

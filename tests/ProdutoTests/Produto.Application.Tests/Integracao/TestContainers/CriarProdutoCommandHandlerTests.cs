@@ -11,10 +11,12 @@ namespace Produto.Application.Tests.Integracao.TestContainers
     : IClassFixture<SqlServerFixture>, IAsyncLifetime
     {
         private readonly SqlServerFixture _fixture;
+
         private ProdutoDbContext _context = null!;
         private ProdutoRepository _repository = null!;
         private EstoqueService _estoqueService = null!;
         private CriarProdutoCommandHandler _handler = null!;
+        private HttpClient _httpClient = null!;
 
         public CriarProdutoCommandHandlerTests(SqlServerFixture fixture)
         {
@@ -33,7 +35,19 @@ namespace Produto.Application.Tests.Integracao.TestContainers
 
             _repository = new ProdutoRepository(_context);
 
-            _handler = new CriarProdutoCommandHandler(_repository, _estoqueService);
+            var fakeHttpHandler = new FakeHttpMessageHandler();
+
+            _httpClient = new HttpClient(fakeHttpHandler)
+            {
+                BaseAddress = new Uri("http://localhost")
+            };
+
+            _estoqueService = new EstoqueService(_httpClient);
+
+            _handler = new CriarProdutoCommandHandler(
+                _repository,
+                _estoqueService
+            );
         }
 
         [Fact]
@@ -56,13 +70,20 @@ namespace Produto.Application.Tests.Integracao.TestContainers
                 .FirstOrDefaultAsync(p => p.Id == produtoId);
 
             produto.Should().NotBeNull();
-            produto!.Nome.Should().Be("Notebook");
-            produto.Id.Should().Be(produtoId);
+
+            produto!.Id.Should().Be(produtoId);
+            produto.Nome.Should().Be("Notebook");
+            produto.Descricao.Should().Be("Notebook Dell");
+            produto.Valor.Should().Be(3500);
+            produto.Quantidade.Should().Be(10);
         }
 
         public async Task DisposeAsync()
         {
-            await _context.DisposeAsync();
+            _httpClient?.Dispose();
+
+            if (_context != null)
+                await _context.DisposeAsync();
         }
     }
 }

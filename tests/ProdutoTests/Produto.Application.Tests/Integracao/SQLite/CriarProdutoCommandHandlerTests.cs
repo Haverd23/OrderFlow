@@ -28,10 +28,24 @@ namespace Produto.Application.Tests.Integracao.SQLite
             _context = new ProdutoDbContext(options);
 
             _context.Database.EnsureCreated();
+
             _repository = new ProdutoRepository(_context);
 
-            _handler = new CriarProdutoCommandHandler(_repository, _estoqueService);
+            var httpHandler = new FakeHttpMessageHandler();
+
+            var httpClient = new HttpClient(httpHandler)
+            {
+                BaseAddress = new Uri("http://localhost")
+            };
+
+            _estoqueService = new EstoqueService(httpClient);
+
+            _handler = new CriarProdutoCommandHandler(
+                _repository,
+                _estoqueService
+            );
         }
+
         [Fact]
         public async Task CriarProduto_DevePersistirProdutoNoBanco()
         {
@@ -53,6 +67,7 @@ namespace Produto.Application.Tests.Integracao.SQLite
             produto!.Nome.Should().Be("Notebook");
             produto.Id.Should().Be(produtoId);
         }
+
         [Fact]
         public async Task CriarProduto_QuandoNomeForNulo_DeveLancarExcecao()
         {
