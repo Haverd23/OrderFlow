@@ -7,5 +7,6 @@ namespace Estoque.Domain.Repository
     public interface IEstoqueRepository : IRepository
     {
         Task CriarEstoque(EstoqueModel estoque);
+        Task<EstoqueModel> ObterProdutoPorId(Guid produtoId);
     }
 }
