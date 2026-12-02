@@ -1,10 +1,6 @@
 ﻿using Estoque.Domain.Repository;
 using Order.Core.DomainObjects;
 using Order.Core.Mediator;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Estoque.Application.Commands.RemoverDeEstoque
 {
     public class RemoverDeEstoqueCommandHandler : IRequestHandler<RemoverDeEstoqueCommand, Guid>
