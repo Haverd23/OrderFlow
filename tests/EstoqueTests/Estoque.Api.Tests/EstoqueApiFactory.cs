@@ -11,11 +11,11 @@ using System.Text;
 
 namespace Estoque.Api.Tests
 {
-    public class ProdutosApiFactory : WebApplicationFactory<Program>
+    public class EstoqueApiFactory : WebApplicationFactory<Program>
     {
         private readonly string _connectionString;
 
-        public ProdutosApiFactory(string connectionString)
+        public EstoqueApiFactory(string connectionString)
         {
             _connectionString = connectionString;
         }
