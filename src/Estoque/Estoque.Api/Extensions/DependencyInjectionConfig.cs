@@ -1,4 +1,5 @@
 ﻿using Estoque.Application.Commands.CriarEstoque;
+using Estoque.Application.Commands.RemoverDeEstoque;
 using Estoque.Data;
 using Estoque.Data.Repository;
 using Estoque.Domain.Repository;
@@ -15,6 +16,7 @@ namespace Estoque.Api.Extensions
             services.AddScoped<IMediator, MediatorDispatcher>();
 
             services.AddScoped<IRequestHandler<CriarEstoqueCommand, Guid>, CriarEstoqueCommandHandler>();
+            services.AddScoped<IRequestHandler<RemoverDeEstoqueCommand, Guid>, RemoverDeEstoqueCommandHandler>();
             services.AddScoped<IEstoqueRepository, EstoqueRepository>();
 
             services.AddDbContext<EstoqueDbContext>(options =>
