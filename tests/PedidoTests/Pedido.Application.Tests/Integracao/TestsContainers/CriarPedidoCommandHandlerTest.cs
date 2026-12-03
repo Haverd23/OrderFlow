@@ -1,6 +1,10 @@
 ﻿using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using Pedidos.Application.Commands.CriarPedido;
+using Pedidos.Application.DTOs;
+using Pedidos.Application.Services.Interfaces;
+using Pedidos.Application.Services.Response;
 using Pedidos.Data;
 using Pedidos.Data.Repository;
 using System;
@@ -15,6 +19,7 @@ namespace Pedido.Application.Tests.Integracao.TestsContainers
         private PedidoDbContext _context = null!;
         private PedidoRepository _repository = null!;
         private CriarPedidoCommandHandler _handler = null!;
+        private Mock<IProdutoService> _produtoServiceMock = null!;
 
         public CriarPedidoCommandHandlerTest(SqlServerFixture fixture)
         {
@@ -33,17 +38,34 @@ namespace Pedido.Application.Tests.Integracao.TestsContainers
 
             _repository = new PedidoRepository(_context);
 
-            _handler = new CriarPedidoCommandHandler(_repository);
+            _produtoServiceMock = new Mock<IProdutoService>();
+
+            _handler = new CriarPedidoCommandHandler(
+                _repository,
+                _produtoServiceMock.Object
+            );
         }
         [Fact]
-        public async Task CriarEstoque_DevePersistirEstoqueNoBanco()
+        public async Task CriarPedido_DevePersistirPedidoNoBanco()
         {
             // Arrange
+            var produtoId = Guid.NewGuid();
+
+            _produtoServiceMock
+                .Setup(x => x.ObterProdutoPorId(produtoId))
+                .ReturnsAsync(new ProdutoResponse(
+                    produtoId,
+                    "Notebook",
+                    "Notebook Dell",
+                    200
+                ));
+
             var command = new CriarPedidoCommand(
                 Guid.NewGuid(),
-                Guid.NewGuid(),
-                5,
-                200
+                new List<CriarPedidoItemRequest>
+                {
+            new(produtoId, 5, 200)
+                }
             );
 
             // Act
