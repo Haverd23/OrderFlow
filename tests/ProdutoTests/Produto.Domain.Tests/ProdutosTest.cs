@@ -13,8 +13,8 @@ namespace Produto.Domain.Tests
             return new ProdutoEntity(
                 "Computador",
                 "Processador I7 Última Gereção",
-                2500,
-                10
+                2500
+                
                 );
         }
 
@@ -118,21 +118,7 @@ namespace Produto.Domain.Tests
             // Assert
             act.Should().Throw<Exception>();
         }
-        [Fact]
-        public void CriarProduto_QuantidadeInvalida_DeveLancarException()
-        {
-            // Act 
-            var produto = () => new ProdutoEntity(
-                "Computador",
-                "Processador I7 Última Gereção",
-                2500,
-                0
-                );
-
-            // Assert
-            produto.Should().Throw<Exception>();
-
-        }
+     
     }
 
 }

@@ -17,8 +17,7 @@ namespace Produtos.Data.Mappings
                 IsRequired().
                 HasMaxLength(500);
 
-            builder.Property(p => p.Quantidade).
-                IsRequired();
+           
 
             builder.Property(p => p.Valor)
                 .IsRequired();

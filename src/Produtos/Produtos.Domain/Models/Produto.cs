@@ -10,15 +10,13 @@ namespace Produtos.Domain.Models
         public string Nome { get; private set; }
         public string Descricao { get; private set; }
         public double Valor { get; private set; }
-        public int Quantidade { get; private set; }
 
-        public Produto(string nome, string descricao, double valor, int quantidade)
+        public Produto(string nome, string descricao, double valor)
         {
-            EhValido(nome, descricao, valor, quantidade);
+            EhValido(nome, descricao, valor);
             Nome = nome;
             Descricao = descricao;
             Valor = valor;
-            Quantidade = quantidade;
         }
 
         public void AlterarNome(string novoNome)
@@ -71,15 +69,12 @@ namespace Produtos.Domain.Models
                 throw new DomainException("Valor deve ser maior que 0");
             }
         }
-        private void EhValido(string nome, string descricao, double valor, int quantidade)
+        private void EhValido(string nome, string descricao, double valor)
         {
             ValidarNome(nome);
             ValidarDescricao(descricao);
             ValidarValor(valor);
-            if(quantidade <= 0)
-            {
-                throw new DomainException("Quantidade deve ser maior que 0");
-            }
+           
         }
     }
 }

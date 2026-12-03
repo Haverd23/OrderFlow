@@ -75,7 +75,6 @@ namespace Produto.Application.Tests.Integracao.TestContainers
             produto.Nome.Should().Be("Notebook");
             produto.Descricao.Should().Be("Notebook Dell");
             produto.Valor.Should().Be(3500);
-            produto.Quantidade.Should().Be(10);
         }
 
         public async Task DisposeAsync()

@@ -74,7 +74,6 @@ namespace Produto.Api.Tests
             produto.Should().NotBeNull();
             produto!.Descricao.Should().Be(request.Descricao);
             produto.Valor.Should().Be(request.Valor);
-            produto.Quantidade.Should().Be(request.Quantidade);
 
             _factory.EstoqueServiceMock.Verify(
            x => x.CriarEstoque(It.Is<CriarEstoqueRequest>(e =>
