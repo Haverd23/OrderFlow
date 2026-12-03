@@ -10,6 +10,7 @@
     <Project Path="src/Estoque/Estoque.Domain/Estoque.Domain.csproj" Id="7dfabf1e-e9f8-4c31-a591-8d0fb1de8510" />
   </Folder>
   <Folder Name="/src/Pedidos/">
+    <Project Path="src/Pedidos/Pedidos.Api/Pedidos.Api.csproj" Id="d58af469-26e3-4ad3-b448-1e21bd7c4d80" />
     <Project Path="src/Pedidos/Pedidos.Application/Pedidos.Application.csproj" Id="6254c116-f77d-4ac3-8a29-2635598c9212" />
     <Project Path="src/Pedidos/Pedidos.Data/Pedidos.Data.csproj" Id="3d6be1e1-fe02-4e40-9ca6-dc309798f46c" />
     <Project Path="src/Pedidos/Pedidos.Domain/Pedidos.Domain.csproj" Id="abaa6bf8-7bcb-451b-889a-cf9fea2747cc" />
