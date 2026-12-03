@@ -60,8 +60,7 @@ namespace Produto.Application.Tests.Unitario
                 r => r.CriarProduto(It.Is<ProdutoEntity>(p =>
                     p.Nome == command.Nome &&
                     p.Descricao == command.Descricao &&
-                    p.Valor == command.Valor &&
-                    p.Quantidade == command.Quantidade
+                    p.Valor == command.Valor
                 )),
                 Times.Once
             );

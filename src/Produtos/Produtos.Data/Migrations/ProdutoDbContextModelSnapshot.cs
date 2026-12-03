@@ -38,9 +38,6 @@ namespace Produtos.Data.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("varchar(100)");
 
-                    b.Property<int>("Quantidade")
-                        .HasColumnType("int");
-
                     b.Property<double>("Valor")
                         .HasColumnType("float");
 

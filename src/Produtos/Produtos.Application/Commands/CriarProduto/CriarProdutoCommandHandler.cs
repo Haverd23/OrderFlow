@@ -19,7 +19,7 @@ namespace Produtos.Application.Commands.CriarProduto
 
         public async Task<Guid> HandleAsync(CriarProdutoCommand request)
         {
-            var produto = new Produto(request.Nome, request.Descricao, request.Valor, request.Quantidade);
+            var produto = new Produto(request.Nome, request.Descricao, request.Valor);
 
             await _repository.CriarProduto(produto);
 
@@ -33,7 +33,7 @@ namespace Produtos.Application.Commands.CriarProduto
             var estoqueRequest = new CriarEstoqueRequest
             {
                 ProdutoId = produto.Id,
-                Quantidade = produto.Quantidade
+                Quantidade = request.Quantidade
             };
 
             await _estoqueService.CriarEstoque(estoqueRequest);

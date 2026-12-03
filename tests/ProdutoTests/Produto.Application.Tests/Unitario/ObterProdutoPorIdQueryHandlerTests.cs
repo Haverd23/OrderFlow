@@ -24,8 +24,7 @@ namespace Produto.Application.Tests.Unitario
             var produto = new ProdutoEntity(
                 "Notebook",
                 "Notebook Dell",
-                3500,
-                10
+                3500
             );
 
             _repositoryMock

@@ -39,8 +39,7 @@ namespace Produto.Application.Tests.Integracao.SQLite
             var produto = new ProdutoEntity(
                 "Notebook",
                 "Notebook Dell",
-                3500,
-                5
+                3500
             );
 
             await _repository.CriarProduto(produto);
