@@ -1,6 +1,7 @@
 ﻿using Estoque.Api.Requests;
 using Estoque.Application.Commands.CriarEstoque;
 using Estoque.Application.Commands.RemoverDeEstoque;
+using Estoque.Application.Queries.ObterProdutoPorId;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Order.Core.Mediator;
@@ -26,6 +27,13 @@ namespace Estoque.Api.Controllers
             var result = await _mediator.SendAsync<CriarEstoqueCommand, Guid>(command);
             return Created("", ApiResponse<Guid>.Ok(result));
 
+        }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> ObterQuantidadeEstoque([FromRoute] Guid id)
+        {
+            var query = new ObterQuantidadeDeProdutoPorIdQuery(id);
+            var result = await _mediator.SendAsync<ObterQuantidadeDeProdutoPorIdQuery, int>(query);
+            return Ok(ApiResponse<int>.Ok(result));
         }
         [HttpDelete]
         public async Task<IActionResult> RemoverDeEstoque(RemoverDeEstoqueRequest request)
