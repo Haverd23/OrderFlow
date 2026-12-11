@@ -21,7 +21,7 @@ namespace Produtos.Application.Queries.ObterProdutoPorId
             {
                 throw new DomainException("Produto não encontrado");
             }
-            return new ProdutoResponse(produto.Nome, produto.Descricao, produto.Valor);
+            return new ProdutoResponse(produto.Id,produto.Nome, produto.Descricao, produto.Valor);
         }
     }
 }

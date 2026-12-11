@@ -6,7 +6,6 @@ namespace Pedidos.Application.DTOs
 {
     public record CriarPedidoItemRequest(
     Guid ProdutoId,
-    int Quantidade,
-    decimal ValorUnitario
+    int Quantidade
 );
 }

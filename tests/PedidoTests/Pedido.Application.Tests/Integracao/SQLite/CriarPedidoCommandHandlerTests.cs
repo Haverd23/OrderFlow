@@ -5,6 +5,7 @@ using Moq;
 using Pedidos.Application.Commands.CriarPedido;
 using Pedidos.Application.DTOs;
 using Pedidos.Application.Services.Interfaces;
+using Pedidos.Application.Services.Request;
 using Pedidos.Application.Services.Response;
 using Pedidos.Data;
 using Pedidos.Data.Repository;
@@ -21,6 +22,7 @@ namespace Pedido.Application.Tests.Integracao.SQLite
         private readonly PedidoRepository _repository;
         private readonly CriarPedidoCommandHandler _handler;
         private readonly Mock<IProdutoService> _produtoServiceMock;
+        private readonly Mock<IEstoqueService> _estoqueServiceMock;
 
         public CriarEstoqueCommandHandlerTests()
         {
@@ -36,10 +38,12 @@ namespace Pedido.Application.Tests.Integracao.SQLite
 
             _repository = new PedidoRepository(_context);
             _produtoServiceMock = new Mock<IProdutoService>();
+            _estoqueServiceMock = new Mock<IEstoqueService>();
 
             _handler = new CriarPedidoCommandHandler(
                 _repository,
-                _produtoServiceMock.Object
+                _produtoServiceMock.Object,
+                _estoqueServiceMock.Object
             );
         }
 
@@ -57,12 +61,20 @@ namespace Pedido.Application.Tests.Integracao.SQLite
                     "Notebook Dell",
                     200
                 ));
+            _estoqueServiceMock
+                .Setup(s => s.ObterEstoquePorId(produtoId))
+                .ReturnsAsync(10);
+
+            _estoqueServiceMock
+                .Setup(s => s.RemoverProdutoDeEstoque(
+                    It.IsAny<RemoverDeEstoqueRequest>()))
+                .Returns(Task.CompletedTask);
 
             var command = new CriarPedidoCommand(
                 Guid.NewGuid(),
                 new List<CriarPedidoItemRequest>
                 {
-            new(produtoId, 5, 200)
+            new(produtoId, 5)
                 }
             );
 
